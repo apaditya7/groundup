@@ -43,9 +43,6 @@ with st.sidebar:
     st.caption("Sensor telemetry analysis platform")
     st.divider()
 
-
-    st.divider()
-
     st.caption("Quick start")
     if st.button("▶ Run on M6 Dataset", use_container_width=True, type="primary"):
         with st.spinner("Analysing M6 sample dataset..."):
