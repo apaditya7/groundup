@@ -38,7 +38,6 @@ def run_analysis(file_bytes: bytes, filename: str) -> None:
         st.error(f"Unexpected error: {exc}")
 
 
-# ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.title("📡 IoT Analytics")
     st.caption("Sensor telemetry analysis platform")
@@ -47,7 +46,6 @@ with st.sidebar:
 
     st.divider()
 
-    # Sample dataset button
     st.caption("Quick start")
     if st.button("▶ Run on M6 Dataset", use_container_width=True, type="primary"):
         with st.spinner("Analysing M6 sample dataset..."):
@@ -56,8 +54,7 @@ with st.sidebar:
 
     st.divider()
 
-    # Manual upload
-    st.caption("Or upload your own CSV")
+    st.caption("upload your own CSV")
     uploaded_file = st.file_uploader(
         "Upload sensor CSV",
         type=["csv"],
@@ -80,11 +77,9 @@ with st.sidebar:
         st.session_state.pop("df", None)
         st.rerun()
 
-# ── Header ────────────────────────────────────────────────────────────────────
 st.title("AI-IoT Sensor Analytics Dashboard")
 st.caption("Real-time CSV telemetry analysis and anomaly detection")
 
-# ── Dashboard ─────────────────────────────────────────────────────────────────
 if "report" in st.session_state:
     report = st.session_state["report"]
     df: pd.DataFrame = st.session_state["df"]
@@ -98,7 +93,6 @@ if "report" in st.session_state:
     numeric_cols = meta["numeric_columns"]
     total_anomalies = sum(v["anomalies_detected"] for v in anomalies.values())
 
-    # ── Overview metrics ──────────────────────────────────────────────────────
     st.subheader("Overview")
     c1, c2, c3, c4, c5, c6 = st.columns(6)
     c1.metric("Rows Processed", f"{meta['rows_processed']:,}")
@@ -110,14 +104,12 @@ if "report" in st.session_state:
 
     st.divider()
 
-    # ── Tabs ──────────────────────────────────────────────────────────────────
     tab_stats, tab_anomaly, tab_viz = st.tabs([
         "📊 Statistics",
         "🚨 Anomaly Detection",
         "📈 Visualizations",
     ])
 
-    # ── Statistics ────────────────────────────────────────────────────────────
     with tab_stats:
         st.subheader("Statistical Summary — Numeric Columns")
         rows = [
@@ -140,7 +132,6 @@ if "report" in st.session_state:
             use_container_width=True,
         )
 
-    # ── Anomaly Detection ─────────────────────────────────────────────────────
     with tab_anomaly:
         st.subheader("Anomaly Detection")
         st.caption("Outliers identified via z-score (threshold: 3σ — values more than 3 standard deviations from the mean)")
@@ -157,7 +148,6 @@ if "report" in st.session_state:
                 else:
                     ac3.success("✓ No anomalies detected")
 
-    # ── Visualizations ────────────────────────────────────────────────────────
     with tab_viz:
         timestamp_col = next(
             (c for c in meta["non_numeric_columns"]

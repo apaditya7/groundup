@@ -3,7 +3,7 @@ import io
 import pandas as pd
 from fastapi import HTTPException
 
-MAX_FILE_SIZE_MB = 50
+from app.config.settings import settings
 
 
 def validate_filename(filename: str) -> None:
@@ -15,10 +15,10 @@ def parse_csv_bytes(content: bytes) -> pd.DataFrame:
     if not content:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
-    if len(content) > MAX_FILE_SIZE_MB * 1024 * 1024:
+    if len(content) > settings.max_file_size_mb * 1024 * 1024:
         raise HTTPException(
             status_code=413,
-            detail=f"File exceeds the {MAX_FILE_SIZE_MB}MB size limit.",
+            detail=f"File exceeds the {settings.max_file_size_mb}MB size limit.",
         )
 
     try:

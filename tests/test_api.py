@@ -8,10 +8,6 @@ from app.main import app
 client = TestClient(app)
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
 def csv_file(content: str, filename: str = "test.csv"):
     return {"file": (filename, io.BytesIO(content.encode()), "text/csv")}
 
@@ -19,9 +15,6 @@ def csv_file(content: str, filename: str = "test.csv"):
 VALID_CSV = "temperature,pressure,humidity\n20.1,101.3,55.2\n21.5,102.1,56.0\n19.8,100.9,54.8\n"
 
 
-# ---------------------------------------------------------------------------
-# Health check
-# ---------------------------------------------------------------------------
 
 def test_health_check():
     response = client.get("/health")
@@ -29,9 +22,6 @@ def test_health_check():
     assert response.json()["status"] == "ok"
 
 
-# ---------------------------------------------------------------------------
-# Happy path
-# ---------------------------------------------------------------------------
 
 def test_generate_report_success():
     response = client.post("/generateReport", files=csv_file(VALID_CSV))
@@ -94,9 +84,6 @@ def test_non_numeric_columns_excluded_from_stats():
     assert "sensor_id" in data["metadata"]["non_numeric_columns"]
 
 
-# ---------------------------------------------------------------------------
-# Error cases
-# ---------------------------------------------------------------------------
 
 def test_empty_file_returns_400():
     response = client.post("/generateReport", files=csv_file(""))
@@ -117,5 +104,4 @@ def test_no_numeric_columns_returns_422():
 
 def test_malformed_csv_returns_400():
     response = client.post("/generateReport", files=csv_file("not,,,valid\n\x00\xff\n"))
-    # Pandas may or may not raise — just ensure it doesn't 500
     assert response.status_code in (200, 400, 422)

@@ -11,6 +11,7 @@ from app.models.response_models import (
     PerformanceMetrics,
     ReportResponse,
 )
+from app.config.settings import settings
 from app.utils.anomaly_detection import detect_anomalies
 
 
@@ -51,7 +52,7 @@ def generate_report(
     non_numeric_cols = df.select_dtypes(exclude="number").columns.tolist()
 
     column_stats = {col: compute_column_stats(df[col]) for col in numeric_cols}
-    anomaly_summary = {col: detect_anomalies(df[col]) for col in numeric_cols}
+    anomaly_summary = {col: detect_anomalies(df[col], settings.anomaly_z_threshold) for col in numeric_cols}
 
     null_per_column = {col: int(df[col].isnull().sum()) for col in df.columns}
     total_null_count = sum(null_per_column.values())

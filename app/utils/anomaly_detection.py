@@ -4,8 +4,7 @@ from scipy import stats
 
 from app.models.response_models import AnomalySummary
 
-# Columns where more than this share of readings are outliers likely have sensor issues
-HIGH_ANOMALY_RATE_THRESHOLD = 20.0  # percent
+HIGH_ANOMALY_RATE_THRESHOLD = 20.0
 
 
 def detect_anomalies(series: pd.Series, z_threshold: float = 3.0) -> AnomalySummary:
