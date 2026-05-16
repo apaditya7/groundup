@@ -1,0 +1,31 @@
+services:
+  restapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "10000:10000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:10000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://restapi:10000
+    volumes:
+      - ./dashboard/app.py:/app/app.py
+    depends_on:
+      restapi:
+        condition: service_healthy
+    restart: unless-stopped

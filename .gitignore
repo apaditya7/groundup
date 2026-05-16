@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Pytest
+.pytest_cache/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (not part of submission)
+*.pdf
+M6.csv
+M6 - M6.csv
+
+# Test script (not part of submission)
+test_assignment.py
+
+.claude/
