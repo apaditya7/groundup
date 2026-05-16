@@ -1,0 +1,16 @@
+.git
+.gitignore
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+env
+.env
+.DS_Store
+Thumbs.db
+.claude
+Groundup.ai AI-IOT Engineer Assignment [Dec 2024].pdf
+test_assignment.py

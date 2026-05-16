@@ -47,6 +47,8 @@ The dashboard and API are **decoupled services** — the dashboard is a pure cli
 docker compose up
 ```
 
+The repository includes a root-level `M6.csv` so the assignment's sample upload snippet works unchanged.
+
 | Service | URL | Description |
 |---|---|---|
 | Dashboard | `http://localhost:8501` | Streamlit operational monitoring UI |
@@ -243,4 +245,3 @@ Tests cover: health check, happy path, statistics field completeness, missing va
 ├── requirements.txt
 └── README.md
 ```
-

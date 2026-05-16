@@ -67,6 +67,16 @@ def test_csv_with_missing_values_returns_200():
     assert response.json()["data_quality"]["total_null_count"] > 0
 
 
+def test_missing_values_count_is_consistent_across_response_sections():
+    csv = "sensor_id,temperature\nA001,22.5\n,23.1\nA003,\n"
+    response = client.post("/generateReport", files=csv_file(csv))
+    assert response.status_code == 200
+    data = response.json()
+    assert data["metadata"]["total_missing_values"] == 2
+    assert data["data_quality"]["total_null_count"] == 2
+    assert data["data_quality"]["null_per_column"] == {"sensor_id": 1, "temperature": 1}
+
+
 def test_duplicate_rows_detected():
     csv = "temperature,pressure\n20.1,101.3\n20.1,101.3\n19.8,100.9\n"
     response = client.post("/generateReport", files=csv_file(csv))

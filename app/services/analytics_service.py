@@ -53,9 +53,9 @@ def generate_report(
     column_stats = {col: compute_column_stats(df[col]) for col in numeric_cols}
     anomaly_summary = {col: detect_anomalies(df[col]) for col in numeric_cols}
 
-    null_per_column = {col: int(df[col].isnull().sum()) for col in numeric_cols}
-    total_nulls_numeric = sum(null_per_column.values())
-    total_cells_numeric = len(df) * len(numeric_cols)
+    null_per_column = {col: int(df[col].isnull().sum()) for col in df.columns}
+    total_null_count = sum(null_per_column.values())
+    total_cells = len(df) * len(df.columns)
 
     duplicate_rows = int(df.duplicated().sum())
 
@@ -77,8 +77,8 @@ def generate_report(
         data_quality=DataQuality(
             duplicate_rows=duplicate_rows,
             duplicate_percentage=_safe(duplicate_rows / len(df) * 100),
-            total_null_count=total_nulls_numeric,
-            null_percentage=_safe(total_nulls_numeric / max(total_cells_numeric, 1) * 100),
+            total_null_count=total_null_count,
+            null_percentage=_safe(total_null_count / max(total_cells, 1) * 100),
             null_per_column=null_per_column,
         ),
         performance=PerformanceMetrics(

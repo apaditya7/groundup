@@ -20,9 +20,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Data files (not part of submission)
+# Data files
 *.pdf
-M6.csv
 M6 - M6.csv
 
 # Test script (not part of submission)
